@@ -136,17 +136,25 @@
                     <a href="./contact.html" class="text-voltfix-slate hover:text-white font-semibold relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-voltfix-neon hover:after:w-full after:transition-all after:duration-300">Ինչպես մեզ գտնել</a>
                 </nav>
 
-                <!-- Mobile Menu Button (simplified for aesthetics) -->
+                <!-- Mobile Menu Button -->
                 <div class="md:hidden flex items-center">
-                    <button class="text-voltfix-slate hover:text-white focus:outline-none">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="text-voltfix-slate hover:text-white focus:outline-none">
+                        <svg id="menuIcon" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
                     </button>
                 </div>
             </div>
         </div>
+
     </header>
+
+    <!-- Mobile Menu Panel -->
+    <div id="mobileMenu" class="md:hidden flex opacity-0 invisible -translate-y-4 pointer-events-none glass-card border-b border-white/5 fixed w-full left-0 top-20 z-30 flex-col items-center py-6 space-y-6 shadow-2xl transition-all duration-300 ease-in-out">
+        <a href="./index.html" class="text-voltfix-neon font-bold text-lg w-full text-center">Գլխավոր</a>
+        <a href="./repair.html" class="text-white hover:text-voltfix-neon font-bold text-lg w-full text-center">Ծառայության հայտ</a>
+        <a href="./contact.html" class="text-white hover:text-voltfix-neon font-bold text-lg w-full text-center">Ինչպես մեզ գտնել</a>
+    </div>
 
     <!-- Main Content -->
     <main class="flex-grow pt-32 pb-16">
@@ -372,6 +380,20 @@
         document.querySelectorAll('.js-map-trigger').forEach(el => {
             el.addEventListener('click', openMapModal);
         });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            const icon = document.getElementById('menuIcon');
+            if (menu.classList.contains('opacity-0')) {
+                menu.classList.remove('opacity-0', 'invisible', '-translate-y-4', 'pointer-events-none');
+                menu.classList.add('opacity-100', 'visible', 'translate-y-0', 'pointer-events-auto');
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>';
+            } else {
+                menu.classList.remove('opacity-100', 'visible', 'translate-y-0', 'pointer-events-auto');
+                menu.classList.add('opacity-0', 'invisible', '-translate-y-4', 'pointer-events-none');
+                icon.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>';
+            }
+        }
     </script>
 </body>
 </html>
